@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* `dark:` targets the theme set on <html data-theme>, not the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Design tokens from the Stitch "Earthy Developer Portfolio" project.
+ * Light values live here; the dark overrides are below.
+ */
+@theme {
+  /* Greens: dark green in light mode, light green in dark mode */
+  --color-green: #14422d; /* buttons, links, accents */
+  --color-on-green: #f6f1e7; /* text on green */
+  --color-sage: #d6e8da; /* soft green chips and cards */
+  --color-on-sage: #183624; /* text on sage */
+
+  /* Neutrals: cream in light mode, near-black in dark mode */
+  --color-background: #f9f4ea; /* page */
+  --color-card: #f3ede1; /* default card */
+  --color-card-strong: #ece5d7; /* slightly stronger card */
+  --color-card-hover: #e4ddd0; /* hover on raised elements */
+  --color-raised: #faf6ee; /* chips and secondary buttons */
+  --color-ink: #1d241e; /* main text */
+  --color-ink-muted: #3e4a41; /* secondary text */
+  --color-line: #c9c3b4; /* borders and dividers */
+
+  --color-nav-bg: #14422d;
+  --color-nav-border: #2d5a43;
+  --color-nav-text: #f6f1e7;
+  --color-nav-muted: #e2f2e7;
+  --color-nav-cta-bg: #f9f4ea;
+  --color-nav-cta-text: #14422d;
+
+  --color-contact-bg: #14422d;
+  --color-contact-text: #f6f1e7;
+  --color-contact-muted: #e2f2e7;
+  --color-contact-btn-bg: #2d5a43;
+  --color-contact-btn-text: #e2f2e7;
+
+  --radius-sm: 4px;
+  --radius-base: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-page-margin: 24px;
+
+  --text-display-lg: 46px;
+  --text-display-lg--line-height: 54px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 500;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 500;
+  --text-headline-lg: 34px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 500;
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 500;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--font-weight: 600;
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 26px;
+  --text-headline-sm--font-weight: 600;
+  --text-title-md: 17px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 700;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.25px;
+  --text-label-lg--font-weight: 700;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.5px;
+  --text-label-sm--font-weight: 500;
 }
 
+/* Font families come from next/font variables set on <html> in the layout. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-gelasio), serif;
+  --font-headline: var(--font-gelasio), serif;
+  --font-title: var(--font-lato), sans-serif;
+  --font-body: var(--font-lato), sans-serif;
+  --font-label: var(--font-spline-sans-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: light;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-green: #8fc7a2;
+    --color-on-green: #0e2417;
+    --color-sage: #24402f;
+    --color-on-sage: #d8ebdd;
+
+    --color-background: #0c120e;
+    --color-card: #1a261e;
+    --color-card-strong: #202e25;
+    --color-card-hover: #2b3d31;
+    --color-raised: #243329;
+    --color-ink: #efe9dc;
+    --color-ink-muted: #c4ccc1;
+    --color-line: #3a4f40;
+
+    --color-nav-bg: #1b2e22;
+    --color-nav-border: #3a5442;
+    --color-nav-text: #efe9dc;
+    --color-nav-muted: #b8d4c0;
+    --color-nav-cta-bg: #8fc7a2;
+    --color-nav-cta-text: #0e2417;
+
+    --color-contact-bg: #1f4731;
+    --color-contact-text: #efe9dc;
+    --color-contact-muted: #cfe6d6;
+    --color-contact-btn-bg: #8fc7a2;
+    --color-contact-btn-text: #0e2417;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
 }
