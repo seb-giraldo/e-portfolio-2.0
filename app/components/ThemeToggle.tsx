@@ -6,7 +6,7 @@ import {
   resolveTheme,
   THEME_STORAGE_KEY,
   type Theme,
-} from "../_lib/theme";
+} from "../lib/theme";
 import { MdOutlineDarkMode, MdOutlineLightMode } from "react-icons/md";
 
 function subscribe(onChange: () => void) {

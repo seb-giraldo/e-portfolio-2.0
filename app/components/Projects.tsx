@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { PROJECT_FILTERS, PROJECTS, type Project, type ProjectLink } from "../_data/site";
+import { PROJECT_FILTERS, PROJECTS, type Project, type ProjectLink } from "../data/site";
 import { MdArrowOutward } from "react-icons/md";
 
 type Filter = (typeof PROJECT_FILTERS)[number]["id"];
@@ -27,7 +27,7 @@ export function Projects() {
   const [filter, setFilter] = useState<Filter>("all");
 
   return (
-    <section id="projects" aria-label="Projects" className="flex scroll-mt-24 flex-col gap-gutter-md">
+    <section id="projects" aria-label="Projects" className="flex scroll-mt-20 flex-col gap-gutter-md">
       <div className="flex flex-col justify-between gap-gutter-md sm:flex-row sm:items-end">
         <div className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-sm uppercase text-green">Projects</span>
@@ -153,7 +153,7 @@ function ProjectImage({ project, heightClass }: { project: Project; heightClass:
         alt={project.image.alt}
         placeholder="blur"
         sizes="(min-width: 1120px) 640px, (min-width: 768px) 58vw, 100vw"
-        className={`w-full ${heightClass} object-cover object-top`}
+        className={`w-full ${heightClass} object-cover object-center`}
       />
     </div>
   );

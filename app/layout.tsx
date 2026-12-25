@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Gelasio, Lato, Spline_Sans_Mono } from "next/font/google";
-import { themeInitScript } from "./_lib/theme";
+import { themeInitScript } from "./lib/theme";
 import "./globals.css";
 
 const gelasio = Gelasio({

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { EMAIL } from "../_data/site";
+import { EMAIL } from "../data/site";
 import { MdOutlineContentCopy } from "react-icons/md";
 
 const RESET_AFTER_MS = 2000;
