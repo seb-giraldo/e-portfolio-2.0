@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import ContactModal from "./components/ContactModal";
-import headshot from "@/public/images/headshot.jpg";
+import headshot from "@/public/images/portrait.jpg";
 import { CopyEmailButton } from "./components/CopyEmailButton";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { MdArrowDownward, MdArrowOutward, MdOutlineEco } from "react-icons/md";
