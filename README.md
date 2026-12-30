@@ -1,22 +1,28 @@
 # Portfolio 2.0
 
-Personal portfolio site for Sebastian Giraldo, a junior frontend developer. It's a single page with an intro, my tech stack, a filterable project gallery and contact links, in a light and a dark theme.
+The personal portfolio of Sebastian Giraldo, a junior frontend developer. It's a single page with an intro, tech stack, filterable project gallery and contact form.
 
-Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4.
+**Live site:** [sebastiangiraldo.dev](https://sebastiangiraldo.dev)
 
-## Features
+**Built with** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 and Resend.
 
-- **Filterable projects.** Filter by TypeScript & Next.js, React & APIs, or Client Work. Featured cards always show their screenshot; the others reveal it on hover or keyboard focus.
-- **Light and dark themes.** The site follows the OS setting until you pick a theme, then remembers your choice in `localStorage`. A small inline script sets the theme before first paint, so the page never flashes the wrong one.
-- **Floating navbar.** A pill-shaped bar that becomes a full-width bar once you scroll.
-- **One-click email copy** from the contact card.
-- **Design tokens.** Colors, spacing, radii and type sizes are defined once as Tailwind theme variables in `app/globals.css`.
+## Highlights
 
-## Deployment
+- **Contact form:** submissions are validated on the server and emailed through the Resend API. The API key never reaches the browser.
+- **Light and dark themes:** the site follows the OS setting until the visitor picks a theme, then remembers it. The theme is set before first paint, so the page never flashes the wrong one.
+- **Project gallery:** projects can be filtered by stack or client work. Compact cards reveal their screenshot on hover or keyboard focus.
+- **Design tokens:** colors, spacing, radii and type sizes are defined once, in [`app/globals.css`](app/globals.css).
 
-No active production deployment yet.
+## Configuration
 
-## Links
+The contact form needs a `RESEND_API_KEY` environment variable. Site content, including projects and links, lives in [`app/data/site.ts`](app/data/site.ts).
 
-- GitHub: [seb-giraldo](https://github.com/seb-giraldo)
-- LinkedIn: [seb-giraldo](https://www.linkedin.com/in/seb-giraldo/)
+## Contact
+
+[GitHub](https://github.com/seb-giraldo) · [LinkedIn](https://www.linkedin.com/in/sebastian-giraldo-mejia/)
+
+## Copyright
+
+© 2026 Sebastian Giraldo. All rights reserved.
+
+This repository is public for viewing only. It is not open source, and no license is granted to copy, modify, redistribute or reuse its code, design or content, commercially or otherwise. Third-party packages, names and logos belong to their respective owners.
