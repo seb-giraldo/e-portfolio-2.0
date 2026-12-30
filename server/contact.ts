@@ -2,17 +2,17 @@ import "server-only";
 import { EMAIL } from "@/app/data/site";
 import { sendEmail } from "./resend";
 
-/**
- * Sender for contact-form emails. onboarding@resend.dev is Resend's test sender:
- * it only delivers to the email on your Resend account. Once you verify a domain
- * in Resend, change this to an address on it (e.g. "Portfolio <contact@yourdomain.com>").
- */
-const FROM = "Portfolio Contact <onboarding@resend.dev>";
+const FROM = "Portfolio Contact <contact@sebastiangiraldo.dev>";
 
 const LIMITS = { name: 100, email: 254, subject: 150, message: 5000 };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export type ContactMessage = { name: string; email: string; subject: string; message: string };
+export type ContactMessage = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+};
 
 /** Checks an untrusted request body. Returns the cleaned message, or an error to show the visitor. */
 export function parseContactMessage(
@@ -22,7 +22,11 @@ export function parseContactMessage(
     return { ok: false, error: "Invalid request." };
   }
   const { name, email, subject, message } = body as Record<string, unknown>;
-  if (typeof name !== "string" || typeof email !== "string" || typeof message !== "string") {
+  if (
+    typeof name !== "string" ||
+    typeof email !== "string" ||
+    typeof message !== "string"
+  ) {
     return { ok: false, error: "Name, email and message are required." };
   }
 
@@ -50,7 +54,12 @@ export function parseContactMessage(
 }
 
 /** Emails a contact-form message to the site owner, with Reply-To set to the visitor. */
-export function sendContactMessage({ name, email, subject, message }: ContactMessage) {
+export function sendContactMessage({
+  name,
+  email,
+  subject,
+  message,
+}: ContactMessage) {
   return sendEmail({
     from: FROM,
     to: EMAIL,

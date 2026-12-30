@@ -1,11 +1,18 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import axios, { isAxiosError } from "axios";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 function ContactModal({ onClose }: { onClose: () => void }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    AOS.init();
+  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -14,21 +21,19 @@ function ContactModal({ onClose }: { onClose: () => void }) {
     setError("");
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-      const body: { error?: string } = await res.json();
-      if (!res.ok) {
-        setError(body.error ?? "Something went wrong. Please try again.");
-        setStatus("error");
-        return;
-      }
+      await axios.post("/api/contact", Object.fromEntries(new FormData(form)));
       form.reset();
       setStatus("sent");
-    } catch {
-      setError("Something went wrong. Please try again or email me directly.");
+    } catch (err) {
+      if (isAxiosError<{ error?: string }>(err) && err.response) {
+        setError(
+          err.response.data?.error ?? "Something went wrong. Please try again.",
+        );
+      } else {
+        setError(
+          "Something went wrong. Please try again or email me directly.",
+        );
+      }
       setStatus("error");
     }
   }
@@ -41,17 +46,24 @@ function ContactModal({ onClose }: { onClose: () => void }) {
       >
         <div
           className="flex mx-auto w-1/2 h-content bg-card-strong justify-left items-top rounded-md"
+          data-aos="zoom-in-up"
           onClick={(e) => {
             e.stopPropagation();
           }}
         >
           <div className="w-1/2 h-50 flex-col p-4">
-            <h1 className="text-2xl font-bold text-green">Let&apos;s connect</h1>
+            <h1 className="text-2xl font-bold text-green">
+              Let&apos;s connect!
+            </h1>
             <p className="text-sm text-muted-foreground">
-              Have a project in mind? Get in touch.
+              Have a project in mind? Let&apos;s get in touch.
             </p>
           </div>
-          <form method="post" onSubmit={handleSubmit} className="flex w-1/2 flex-col gap-3 p-4 ">
+          <form
+            method="post"
+            onSubmit={handleSubmit}
+            className="flex w-1/2 flex-col gap-3 p-4 "
+          >
             <label htmlFor="contact-name">Name</label>
             <input
               id="contact-name"
