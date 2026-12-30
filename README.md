@@ -8,10 +8,10 @@ The personal portfolio of Sebastian Giraldo, a junior frontend developer. It's a
 
 ## Highlights
 
-- **Contact form:** submissions are validated on the server and emailed through the Resend API. The API key never reaches the browser.
-- **Light and dark themes:** the site follows the OS setting until the visitor picks a theme, then remembers it. The theme is set before first paint, so the page never flashes the wrong one.
+- **Contact form:** submissions are validated on the server and emailed through the Resend API.
+- **Light and dark themes:** the site follows the OS setting until the visitor picks a theme, then remembers it.
 - **Project gallery:** projects can be filtered by stack or client work. Compact cards reveal their screenshot on hover or keyboard focus.
-- **Design tokens:** colors, spacing, radii and type sizes are defined once, in [`app/globals.css`](app/globals.css).
+- **Design tokens:** colors, spacing, and type sizes are defined once, in [`app/globals.css`](app/globals.css).
 
 ## Configuration
 
